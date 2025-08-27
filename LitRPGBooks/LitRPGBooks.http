@@ -1,0 +1,35 @@
+@rootURL = http://localhost:5208
+
+GET {{rootURL}}/weatherforecast/
+Accept: application/json
+
+###// Has to be included for this to work Put it after each request
+GET {{rootURL}}/api/books/
+Accept: application/json
+
+###
+GET {{rootURL}}/api/books/2
+Accept: application/json
+###
+POST {{rootURL}}/api/books
+Content-Type: application/json
+Accept: application/json
+{
+  "title": "New Book Title",
+  "author": "Author Name",
+  "description": "A brief description of the book."
+}
+###
+PUT {{rootURL}}/api/books/2
+Content-Type: application/json
+Accept: application/json
+{
+  "id": 2,
+  "title": "Updated Book Title1",
+  "author": "Updated Author Name",
+  "description": "An updated brief description of the book."
+}
+###
+DELETE {{rootURL}}/api/books/2
+Accept: application/json
+###
